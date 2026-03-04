@@ -86,7 +86,8 @@ def push_to_github(token: str, github_user: str, github_repo: str, *, skip_creat
         cwd=root,
         capture_output=True,
     )
-    if result.returncode != 0 and "nothing to commit" not in result.stderr.decode().lower():
+    out = ((result.stdout or b"") + (result.stderr or b"")).decode().lower()
+    if result.returncode != 0 and "nothing to commit" not in out and "nothing added" not in out:
         result.check_returncode()
     subprocess.run(["git", "branch", "-M", "main"], cwd=root, check=True)
     subprocess.run(["git", "push", "-u", "origin", "main"], cwd=root, check=True)
