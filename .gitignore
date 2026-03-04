@@ -1,0 +1,16 @@
+.env
+output/
+__pycache__/
+*.pyc
+*.pyo
+*.flac
+*.wav
+data/
+logs/
+*.parquet
+.venv/
+venv/
+.env.local
+*.egg-info/
+dist/
+build/

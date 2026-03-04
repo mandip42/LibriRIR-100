@@ -1,0 +1,35 @@
+speech:
+  dataset: openslr/librispeech_asr
+  config: clean
+  split: train.100
+  target_hours: 100.0
+  target_sample_rate: 16000
+
+rir:
+  dataset: mandipgoswami/rirmega
+  use_splits:
+    - train
+    - validation
+    - test
+  min_qc_grade: B
+  target_sample_rate: 16000
+
+convolution:
+  seed: 42
+  workers: null
+  normalize_rir: true
+  peak_normalize: true
+  flac_compression_level: 8
+  batch_size: 500
+
+output:
+  local_path: ./output/hf_dataset
+  hf_repo: mandipgoswami/LibriRIR-100
+  hf_private: false
+  github_user: mandip42
+  github_repo: LibriRIR-100
+
+splits:
+  validation_fraction: 0.10
+  stratify_by: rt60_bin
+  seed: 42

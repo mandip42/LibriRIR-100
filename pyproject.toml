@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["libririr*"]
+
+[project]
+name = "libririr"
+version = "1.0.0"
+description = "LibriRIR-100: Paired clean-reverberant speech training corpus pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Mandip Goswami"}]
+dependencies = [
+    "datasets>=2.14.0",
+    "huggingface_hub>=0.19.0",
+    "soundfile>=0.12.1",
+    "numpy>=1.24.0,<2.0.0",
+    "scipy>=1.10.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+    "pandas>=2.0.0",
+    "librosa>=0.10.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+libririr-build = "scripts.build_and_publish:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
